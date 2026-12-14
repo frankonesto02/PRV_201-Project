@@ -94,3 +94,9 @@ def test_llm_not_found_is_passed_through(collection):
 def test_empty_index_gives_not_found():
     result = answer_question("anything?", build_index([], fake_embed, name="empty_test"), fake_embed, llm_returning())
     assert result.answer == NOT_FOUND
+
+def test_rejected_quotes_and_retrieved_chunks_are_reported(collection):
+    llm = llm_returning(reply("x", "invented one"), reply("x", "invented two"))
+    result = answer_question("CS 101 late work policy?", collection, fake_embed, llm)
+    assert result.rejected == ["invented one", "invented two"]
+    assert result.retrieved
