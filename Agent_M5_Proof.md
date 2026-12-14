@@ -76,4 +76,3 @@ Retrieval now fetches 10 chunks per question (each course has 15 or 16), and the
 
 * Each question is answered from a single quote, so questions that combine several courses are not supported.
 * The ECON 201 answer says "each midterm" but the quote only shows Midterm 1.
-* Calendar files cover the sample data and have not been tested in a calendar application's import screen.
